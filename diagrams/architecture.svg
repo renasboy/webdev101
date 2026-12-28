@@ -1,73 +1,107 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="886" viewBox="0 0 960 886" font-family="DejaVu Sans, sans-serif" role="img"><title>How a product reaches the browser</title><desc>Read each row from left to right. The arrows follow data on its way to the screen.</desc>
-<rect x="0" y="0" width="960" height="886" rx="20" fill="#f6f9fd"/>
-<rect x="0" y="0" width="960" height="104" rx="18" fill="#14283e"/>
-<text x="32" y="45" font-size="29" fill="white" font-weight="700" text-anchor="start">How a product reaches the browser</text>
-<text x="32" y="79" font-size="18" fill="#d0e3ff" font-weight="400" text-anchor="start">Read each row from left to right. The arrows follow data on its way to the screen.</text>
-<text x="32" y="139" font-size="19" fill="#14283e" font-weight="600" text-anchor="start">01    Find a site and inspect HTTP</text>
-<rect x="32" y="154" width="256" height="84" rx="14" fill="#e5efff"/>
-<text x="48" y="183" font-size="16" fill="#1359b1" font-weight="700" text-anchor="start">F2B - 1</text>
-<text x="48" y="215" font-size="21" fill="#14283e" font-weight="600" text-anchor="start">DNS lookup</text>
-<rect x="352" y="154" width="256" height="84" rx="14" fill="#e5efff"/>
-<text x="368" y="183" font-size="16" fill="#1359b1" font-weight="700" text-anchor="start">F2B - 2 / 3</text>
-<text x="368" y="215" font-size="21" fill="#14283e" font-weight="600" text-anchor="start">Telnet or curl</text>
-<path d="M298 196 H341 m-10 -7 l10 7 l-10 7" fill="none" stroke="#415976" stroke-width="3" stroke-linejoin="round"/>
-<rect x="672" y="154" width="256" height="84" rx="14" fill="#eee8ff"/>
-<text x="688" y="183" font-size="16" fill="#6643aa" font-weight="700" text-anchor="start">STATUS + BODY</text>
-<text x="688" y="215" font-size="21" fill="#14283e" font-weight="600" text-anchor="start">HTTP response</text>
-<path d="M618 196 H661 m-10 -7 l10 7 l-10 7" fill="none" stroke="#415976" stroke-width="3" stroke-linejoin="round"/>
-<text x="32" y="293" font-size="19" fill="#14283e" font-weight="600" text-anchor="start">02    Export a snapshot  /  chapters 8–13</text>
-<rect x="32" y="308" width="256" height="84" rx="14" fill="#daf5eb"/>
-<text x="48" y="337" font-size="16" fill="#076c56" font-weight="700" text-anchor="start">B2F - 1 / 2   ·   SQL</text>
-<text x="48" y="369" font-size="21" fill="#14283e" font-weight="600" text-anchor="start">PostgreSQL</text>
-<rect x="352" y="308" width="256" height="84" rx="14" fill="#daf5eb"/>
-<text x="368" y="337" font-size="16" fill="#076c56" font-weight="700" text-anchor="start">B2F - 3   ·   JSON</text>
-<text x="368" y="369" font-size="21" fill="#14283e" font-weight="600" text-anchor="start">Shell export</text>
-<path d="M298 350 H341 m-10 -7 l10 7 l-10 7" fill="none" stroke="#415976" stroke-width="3" stroke-linejoin="round"/>
-<rect x="672" y="308" width="256" height="84" rx="14" fill="#e5efff"/>
-<text x="688" y="337" font-size="16" fill="#1359b1" font-weight="700" text-anchor="start">F2B - 4 / 5</text>
-<text x="688" y="369" font-size="21" fill="#14283e" font-weight="600" text-anchor="start">Server + JS</text>
-<path d="M618 350 H661 m-10 -7 l10 7 l-10 7" fill="none" stroke="#415976" stroke-width="3" stroke-linejoin="round"/>
-<text x="32" y="447" font-size="19" fill="#14283e" font-weight="600" text-anchor="start">03    Filter the snapshot  /  chapter 17</text>
-<rect x="32" y="462" width="256" height="84" rx="14" fill="#daf5eb"/>
-<text x="48" y="491" font-size="16" fill="#076c56" font-weight="700" text-anchor="start">SAVED FILE</text>
-<text x="48" y="523" font-size="21" fill="#14283e" font-weight="600" text-anchor="start">products.json</text>
-<rect x="352" y="462" width="256" height="84" rx="14" fill="#eee8ff"/>
-<text x="368" y="491" font-size="16" fill="#6643aa" font-weight="700" text-anchor="start">B2F - 4</text>
-<text x="368" y="523" font-size="21" fill="#14283e" font-weight="600" text-anchor="start">Python API</text>
-<path d="M298 504 H341 m-10 -7 l10 7 l-10 7" fill="none" stroke="#415976" stroke-width="3" stroke-linejoin="round"/>
-<rect x="672" y="462" width="256" height="84" rx="14" fill="#e5efff"/>
-<text x="688" y="491" font-size="16" fill="#1359b1" font-weight="700" text-anchor="start">FILTERED JSON</text>
-<text x="688" y="523" font-size="21" fill="#14283e" font-weight="600" text-anchor="start">curl</text>
-<path d="M618 504 H661 m-10 -7 l10 7 l-10 7" fill="none" stroke="#415976" stroke-width="3" stroke-linejoin="round"/>
-<text x="32" y="601" font-size="19" fill="#14283e" font-weight="600" text-anchor="start">04    Read live stock  /  chapter 18</text>
-<rect x="32" y="616" width="256" height="84" rx="14" fill="#daf5eb"/>
-<text x="48" y="645" font-size="16" fill="#076c56" font-weight="700" text-anchor="start">B2F - 6</text>
-<text x="48" y="677" font-size="21" fill="#14283e" font-weight="600" text-anchor="start">Admin + SQLite</text>
-<rect x="352" y="616" width="256" height="84" rx="14" fill="#eee8ff"/>
-<text x="368" y="645" font-size="16" fill="#6643aa" font-weight="700" text-anchor="start">B2F - 5</text>
-<text x="368" y="677" font-size="21" fill="#14283e" font-weight="600" text-anchor="start">Django API</text>
-<path d="M298 658 H341 m-10 -7 l10 7 l-10 7" fill="none" stroke="#415976" stroke-width="3" stroke-linejoin="round"/>
-<rect x="672" y="616" width="256" height="84" rx="14" fill="#e5efff"/>
-<text x="688" y="645" font-size="16" fill="#1359b1" font-weight="700" text-anchor="start">F2B - 6</text>
-<text x="688" y="677" font-size="21" fill="#14283e" font-weight="600" text-anchor="start">Angular or Vue</text>
-<path d="M618 658 H661 m-10 -7 l10 7 l-10 7" fill="none" stroke="#415976" stroke-width="3" stroke-linejoin="round"/>
-<text x="32" y="759" font-size="19" fill="#14283e" font-weight="600" text-anchor="start">Programming logic across the course</text>
-<rect x="32" y="777" width="141" height="80" rx="14" fill="#ffedd7"/>
-<text x="44" y="805" font-size="16" fill="#974610" font-weight="600" text-anchor="start">PL - 1</text>
-<text x="44" y="836" font-size="17" fill="#14283e" font-weight="600" text-anchor="start">Structure</text>
-<rect x="183" y="777" width="141" height="80" rx="14" fill="#ffedd7"/>
-<text x="195" y="805" font-size="16" fill="#974610" font-weight="600" text-anchor="start">PL - 2</text>
-<text x="195" y="836" font-size="17" fill="#14283e" font-weight="600" text-anchor="start">Variables</text>
-<rect x="334" y="777" width="141" height="80" rx="14" fill="#ffedd7"/>
-<text x="346" y="805" font-size="16" fill="#974610" font-weight="600" text-anchor="start">PL - 3</text>
-<text x="346" y="836" font-size="17" fill="#14283e" font-weight="600" text-anchor="start">Operations</text>
-<rect x="485" y="777" width="141" height="80" rx="14" fill="#ffedd7"/>
-<text x="497" y="805" font-size="16" fill="#974610" font-weight="600" text-anchor="start">PL - 4</text>
-<text x="497" y="836" font-size="17" fill="#14283e" font-weight="600" text-anchor="start">Loops</text>
-<rect x="636" y="777" width="141" height="80" rx="14" fill="#ffedd7"/>
-<text x="648" y="805" font-size="16" fill="#974610" font-weight="600" text-anchor="start">PL - 5</text>
-<text x="648" y="836" font-size="17" fill="#14283e" font-weight="600" text-anchor="start">Scope</text>
-<rect x="787" y="777" width="141" height="80" rx="14" fill="#ffedd7"/>
-<text x="799" y="805" font-size="16" fill="#974610" font-weight="600" text-anchor="start">PL - 6</text>
-<text x="799" y="836" font-size="17" fill="#14283e" font-weight="600" text-anchor="start">Binary</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1110" viewBox="0 0 960 1110" font-family="DejaVu Sans, sans-serif" role="img"><title>From a web address to a product list</title><desc>Follow each dotted trail from left to right. Each stop has a job to do.</desc>
+<rect x="0" y="0" width="960" height="1110" rx="20" fill="#fbf5e8"/>
+<rect x="0" y="0" width="960" height="104" rx="18" fill="#193e33"/>
+<text x="32" y="45" font-size="29" fill="white" font-weight="700" text-anchor="start">From a web address to a product list</text>
+<text x="32" y="79" font-size="18" fill="#f3deae" font-weight="400" text-anchor="start">Follow each dotted trail from left to right. Each stop has a job to do.</text>
+<text x="35" y="147" font-size="20" fill="#90481b" font-weight="600" text-anchor="start">01</text>
+<text x="85" y="147" font-size="23" fill="#193e33" font-weight="600" text-anchor="start">Where does the request go?</text>
+<g transform="translate(162 212)" stroke="#193e33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#fffdf3">
+<path fill="#d4e8e8" stroke="none" d="M-58 5 Q-72 -39 -16 -45 T57 -12 Q80 30 20 42 T-58 5"/>
+<path d="M0 -34 A34 34 0 1 1 -0.1 -34 Z M0 -34 C-30 -17 -16 29 0 34 C16 29 30 -17 0 -34 M-33 0 H33 M-28 -18 Q0 -10 28 -18 M-28 18 Q0 10 28 18"/><circle cx="40" cy="-29" r="6" fill="#f3b54c" stroke="none"/></g>
+<text x="162" y="284" font-size="20" fill="#193e33" font-weight="700" text-anchor="middle">Find an address</text>
+<text x="162" y="310" font-size="16" fill="#28575c" font-weight="700" text-anchor="middle">F2B - 1</text>
+<path d="M241 212 c60 -38 95 38 157 0" fill="none" stroke="#536558" stroke-width="3" stroke-dasharray="4 7" stroke-linecap="round"/>
+<path d="M397 212 H409 m-10 -7 l10 7 l-10 7" fill="none" stroke="#536558" stroke-width="3" stroke-linejoin="round"/>
+<g transform="translate(480 212)" stroke="#193e33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#fffdf3">
+<path fill="#d4e8e8" stroke="none" d="M-58 5 Q-72 -39 -16 -45 T57 -12 Q80 30 20 42 T-58 5"/>
+<path d="M-42 -29 H42 V28 H-42 Z M-42 -15 H42 M-27 -4 L-16 5 -27 14 M-9 14 H10"/><circle cx="40" cy="-29" r="6" fill="#f3b54c" stroke="none"/></g>
+<text x="480" y="284" font-size="20" fill="#193e33" font-weight="700" text-anchor="middle">Telnet or curl</text>
+<text x="480" y="310" font-size="16" fill="#28575c" font-weight="700" text-anchor="middle">F2B - 2 / 3</text>
+<path d="M559 212 c60 38 95 -38 157 0" fill="none" stroke="#536558" stroke-width="3" stroke-dasharray="4 7" stroke-linecap="round"/>
+<path d="M715 212 H727 m-10 -7 l10 7 l-10 7" fill="none" stroke="#536558" stroke-width="3" stroke-linejoin="round"/>
+<g transform="translate(798 212)" stroke="#193e33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#fffdf3">
+<path fill="#e9dff0" stroke="none" d="M-58 5 Q-72 -39 -16 -45 T57 -12 Q80 30 20 42 T-58 5"/>
+<path d="M-41 -23 H41 V25 H-41 Z M-41 -23 L0 7 41 -23 M-40 24 L-12 0 M40 24 L12 0"/><circle cx="40" cy="-29" r="6" fill="#f3b54c" stroke="none"/></g>
+<text x="798" y="284" font-size="20" fill="#193e33" font-weight="700" text-anchor="middle">HTTP response</text>
+<text x="798" y="310" font-size="16" fill="#69457b" font-weight="700" text-anchor="middle">STATUS + BODY</text>
+<path d="M34 329 H926" stroke="#d4d1ba"/>
+<text x="35" y="358" font-size="20" fill="#90481b" font-weight="600" text-anchor="start">02</text>
+<text x="85" y="358" font-size="23" fill="#193e33" font-weight="600" text-anchor="start">How does a snapshot reach the page?</text>
+<g transform="translate(162 423)" stroke="#193e33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#fffdf3">
+<path fill="#d6e9ce" stroke="none" d="M-58 5 Q-72 -39 -16 -45 T57 -12 Q80 30 20 42 T-58 5"/>
+<path d="M-33 -23 V23 C-33 40 33 40 33 23 V-23 Z M-33 -23 C-33 -39 33 -39 33 -23 S-33 -7 -33 -23 M-33 -7 C-33 9 33 9 33 -7 M-33 9 C-33 25 33 25 33 9"/><circle cx="40" cy="-29" r="6" fill="#f3b54c" stroke="none"/></g>
+<text x="162" y="495" font-size="20" fill="#193e33" font-weight="700" text-anchor="middle">PostgreSQL</text>
+<text x="162" y="521" font-size="16" fill="#285a3b" font-weight="700" text-anchor="middle">B2F - 1 / 2</text>
+<path d="M241 423 c60 38 95 -38 157 0" fill="none" stroke="#536558" stroke-width="3" stroke-dasharray="4 7" stroke-linecap="round"/>
+<path d="M397 423 H409 m-10 -7 l10 7 l-10 7" fill="none" stroke="#536558" stroke-width="3" stroke-linejoin="round"/>
+<g transform="translate(480 423)" stroke="#193e33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#fffdf3">
+<path fill="#d6e9ce" stroke="none" d="M-58 5 Q-72 -39 -16 -45 T57 -12 Q80 30 20 42 T-58 5"/>
+<path d="M-24 -35 H9 L26 -18 V34 H-24 Z M9 -35 V-18 H26 M-12 -7 H11 M-12 5 H14 M-12 17 H5"/><circle cx="40" cy="-29" r="6" fill="#f3b54c" stroke="none"/></g>
+<text x="480" y="495" font-size="20" fill="#193e33" font-weight="700" text-anchor="middle">Shell exports JSON</text>
+<text x="480" y="521" font-size="16" fill="#285a3b" font-weight="700" text-anchor="middle">B2F - 3</text>
+<path d="M559 423 c60 -38 95 38 157 0" fill="none" stroke="#536558" stroke-width="3" stroke-dasharray="4 7" stroke-linecap="round"/>
+<path d="M715 423 H727 m-10 -7 l10 7 l-10 7" fill="none" stroke="#536558" stroke-width="3" stroke-linejoin="round"/>
+<g transform="translate(798 423)" stroke="#193e33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#fffdf3">
+<path fill="#d4e8e8" stroke="none" d="M-58 5 Q-72 -39 -16 -45 T57 -12 Q80 30 20 42 T-58 5"/>
+<path d="M-38 -28 H38 V19 H-38 Z M-38 -16 H38 M-16 -7 L-25 1 -16 9 M16 -7 L25 1 16 9 M4 -9 L-4 11 M-38 19 L-48 29 H48 L38 19"/><circle cx="40" cy="-29" r="6" fill="#f3b54c" stroke="none"/></g>
+<text x="798" y="495" font-size="20" fill="#193e33" font-weight="700" text-anchor="middle">Server + JavaScript</text>
+<text x="798" y="521" font-size="16" fill="#28575c" font-weight="700" text-anchor="middle">F2B - 4 / 5</text>
+<path d="M34 540 H926" stroke="#d4d1ba"/>
+<text x="35" y="569" font-size="20" fill="#90481b" font-weight="600" text-anchor="start">03</text>
+<text x="85" y="569" font-size="23" fill="#193e33" font-weight="600" text-anchor="start">Which products are in stock?</text>
+<g transform="translate(162 634)" stroke="#193e33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#fffdf3">
+<path fill="#d6e9ce" stroke="none" d="M-58 5 Q-72 -39 -16 -45 T57 -12 Q80 30 20 42 T-58 5"/>
+<path d="M-24 -35 H9 L26 -18 V34 H-24 Z M9 -35 V-18 H26 M-12 -7 H11 M-12 5 H14 M-12 17 H5"/><circle cx="40" cy="-29" r="6" fill="#f3b54c" stroke="none"/></g>
+<text x="162" y="706" font-size="20" fill="#193e33" font-weight="700" text-anchor="middle">products.json</text>
+<text x="162" y="732" font-size="16" fill="#285a3b" font-weight="700" text-anchor="middle">SAVED SNAPSHOT</text>
+<path d="M241 634 c60 -38 95 38 157 0" fill="none" stroke="#536558" stroke-width="3" stroke-dasharray="4 7" stroke-linecap="round"/>
+<path d="M397 634 H409 m-10 -7 l10 7 l-10 7" fill="none" stroke="#536558" stroke-width="3" stroke-linejoin="round"/>
+<g transform="translate(480 634)" stroke="#193e33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#fffdf3">
+<path fill="#e9dff0" stroke="none" d="M-58 5 Q-72 -39 -16 -45 T57 -12 Q80 30 20 42 T-58 5"/>
+<path d="M-35 -28 H35 V-4 H-35 Z M-35 3 H35 V27 H-35 Z M-25 -16 H-11 M-25 15 H-11 M17 -16 H24 M17 15 H24"/><circle cx="40" cy="-29" r="6" fill="#f3b54c" stroke="none"/></g>
+<text x="480" y="706" font-size="20" fill="#193e33" font-weight="700" text-anchor="middle">Python filters rows</text>
+<text x="480" y="732" font-size="16" fill="#69457b" font-weight="700" text-anchor="middle">B2F - 4</text>
+<path d="M559 634 c60 38 95 -38 157 0" fill="none" stroke="#536558" stroke-width="3" stroke-dasharray="4 7" stroke-linecap="round"/>
+<path d="M715 634 H727 m-10 -7 l10 7 l-10 7" fill="none" stroke="#536558" stroke-width="3" stroke-linejoin="round"/>
+<g transform="translate(798 634)" stroke="#193e33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#fffdf3">
+<path fill="#d4e8e8" stroke="none" d="M-58 5 Q-72 -39 -16 -45 T57 -12 Q80 30 20 42 T-58 5"/>
+<path d="M-42 -29 H42 V28 H-42 Z M-42 -15 H42 M-27 -4 L-16 5 -27 14 M-9 14 H10"/><circle cx="40" cy="-29" r="6" fill="#f3b54c" stroke="none"/></g>
+<text x="798" y="706" font-size="20" fill="#193e33" font-weight="700" text-anchor="middle">curl reads JSON</text>
+<text x="798" y="732" font-size="16" fill="#28575c" font-weight="700" text-anchor="middle">HTTP CLIENT</text>
+<path d="M34 751 H926" stroke="#d4d1ba"/>
+<text x="35" y="780" font-size="20" fill="#90481b" font-weight="600" text-anchor="start">04</text>
+<text x="85" y="780" font-size="23" fill="#193e33" font-weight="600" text-anchor="start">What changes when you sell a keyboard?</text>
+<g transform="translate(162 845)" stroke="#193e33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#fffdf3">
+<path fill="#d6e9ce" stroke="none" d="M-58 5 Q-72 -39 -16 -45 T57 -12 Q80 30 20 42 T-58 5"/>
+<path d="M-33 -23 V23 C-33 40 33 40 33 23 V-23 Z M-33 -23 C-33 -39 33 -39 33 -23 S-33 -7 -33 -23 M-33 -7 C-33 9 33 9 33 -7 M-33 9 C-33 25 33 25 33 9"/><circle cx="40" cy="-29" r="6" fill="#f3b54c" stroke="none"/></g>
+<text x="162" y="917" font-size="20" fill="#193e33" font-weight="700" text-anchor="middle">Admin + SQLite</text>
+<text x="162" y="943" font-size="16" fill="#285a3b" font-weight="700" text-anchor="middle">B2F - 6</text>
+<path d="M241 845 c60 38 95 -38 157 0" fill="none" stroke="#536558" stroke-width="3" stroke-dasharray="4 7" stroke-linecap="round"/>
+<path d="M397 845 H409 m-10 -7 l10 7 l-10 7" fill="none" stroke="#536558" stroke-width="3" stroke-linejoin="round"/>
+<g transform="translate(480 845)" stroke="#193e33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#fffdf3">
+<path fill="#e9dff0" stroke="none" d="M-58 5 Q-72 -39 -16 -45 T57 -12 Q80 30 20 42 T-58 5"/>
+<path d="M-35 -28 H35 V-4 H-35 Z M-35 3 H35 V27 H-35 Z M-25 -16 H-11 M-25 15 H-11 M17 -16 H24 M17 15 H24"/><circle cx="40" cy="-29" r="6" fill="#f3b54c" stroke="none"/></g>
+<text x="480" y="917" font-size="20" fill="#193e33" font-weight="700" text-anchor="middle">Django API</text>
+<text x="480" y="943" font-size="16" fill="#69457b" font-weight="700" text-anchor="middle">B2F - 5</text>
+<path d="M559 845 c60 -38 95 38 157 0" fill="none" stroke="#536558" stroke-width="3" stroke-dasharray="4 7" stroke-linecap="round"/>
+<path d="M715 845 H727 m-10 -7 l10 7 l-10 7" fill="none" stroke="#536558" stroke-width="3" stroke-linejoin="round"/>
+<g transform="translate(798 845)" stroke="#193e33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#fffdf3">
+<path fill="#d4e8e8" stroke="none" d="M-58 5 Q-72 -39 -16 -45 T57 -12 Q80 30 20 42 T-58 5"/>
+<path d="M-30 -8 V30 H30 V-8 M-40 -8 L-30 -30 H30 L40 -8 Q30 8 20 -8 Q10 8 0 -8 Q-10 8 -20 -8 Q-30 8 -40 -8 Z M-18 30 V8 H-3 V30 M8 8 H21 V18 H8 Z"/><circle cx="40" cy="-29" r="6" fill="#f3b54c" stroke="none"/></g>
+<text x="798" y="917" font-size="20" fill="#193e33" font-weight="700" text-anchor="middle">Angular or Vue</text>
+<text x="798" y="943" font-size="16" fill="#28575c" font-weight="700" text-anchor="middle">F2B - 6</text>
+<path d="M34 962 H926" stroke="#d4d1ba"/>
+<text x="35" y="1004" font-size="21" fill="#193e33" font-weight="600" text-anchor="start">Programming logic along the way</text>
+<text x="94" y="1045" font-size="17" fill="#90481b" font-weight="700" text-anchor="middle">PL - 1</text>
+<text x="94" y="1075" font-size="17" fill="#193e33" font-weight="500" text-anchor="middle">Structure</text>
+<text x="248" y="1045" font-size="17" fill="#90481b" font-weight="700" text-anchor="middle">PL - 2</text>
+<text x="248" y="1075" font-size="17" fill="#193e33" font-weight="500" text-anchor="middle">Variables</text>
+<text x="402" y="1045" font-size="17" fill="#90481b" font-weight="700" text-anchor="middle">PL - 3</text>
+<text x="402" y="1075" font-size="17" fill="#193e33" font-weight="500" text-anchor="middle">Operations</text>
+<text x="556" y="1045" font-size="17" fill="#90481b" font-weight="700" text-anchor="middle">PL - 4</text>
+<text x="556" y="1075" font-size="17" fill="#193e33" font-weight="500" text-anchor="middle">Loops</text>
+<text x="710" y="1045" font-size="17" fill="#90481b" font-weight="700" text-anchor="middle">PL - 5</text>
+<text x="710" y="1075" font-size="17" fill="#193e33" font-weight="500" text-anchor="middle">Scope</text>
+<text x="864" y="1045" font-size="17" fill="#90481b" font-weight="700" text-anchor="middle">PL - 6</text>
+<text x="864" y="1075" font-size="17" fill="#193e33" font-weight="500" text-anchor="middle">Binary</text>
 </svg>

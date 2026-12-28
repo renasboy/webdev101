@@ -17,7 +17,7 @@ The two paths meet at an API, where the browser asks for products and the server
 
 [Open the full map](diagrams/architecture.svg) · [HTTP](#http) · [Snapshot](#b2f-3) · [Python API](#b2f-4) · [Live catalogue](#django) · [Glossary](#glossary)
 
-Blue marks client-side exercises, green marks data and storage, purple marks HTTP responses and APIs, and orange marks programming logic. Follow one row at a time. Chapters 15 and 16 use copies of the snapshot until chapter 18 switches both clients to Django.
+Teal marks client tools and web pages, sage marks data sources, lilac marks responses and APIs, and ochre marks programming logic. Follow one row at a time. Chapters 15 and 16 use copies of the snapshot until chapter 18 switches both clients to Django.
 
 ## ROADMAP
 

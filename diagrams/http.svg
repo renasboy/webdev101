@@ -1,20 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530" font-family="DejaVu Sans, sans-serif" role="img"><title>Two HTTP requests</title><desc>The same exchange is visible in the client and in the server log.</desc>
-<rect x="0" y="0" width="960" height="530" rx="20" fill="#f6f9fd"/>
-<rect x="0" y="0" width="960" height="104" rx="18" fill="#14283e"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family="DejaVu Sans, sans-serif" role="img"><title>Two HTTP requests</title><desc>The same exchange is visible in the client and in the server log.</desc>
+<rect x="0" y="0" width="960" height="600" rx="20" fill="#fbf5e8"/>
+<rect x="0" y="0" width="960" height="104" rx="18" fill="#193e33"/>
 <text x="32" y="45" font-size="29" fill="white" font-weight="700" text-anchor="start">Two HTTP requests</text>
-<text x="32" y="79" font-size="18" fill="#d0e3ff" font-weight="400" text-anchor="start">The same exchange is visible in the client and in the server log.</text>
-<rect x="30" y="128" width="210" height="56" rx="14" fill="#e5efff"/>
-<text x="135" y="164" font-size="21" fill="#1359b1" font-weight="700" text-anchor="middle">curl</text>
-<path d="M135 184 v318" stroke="#1359b1" stroke-width="2" stroke-dasharray="5 6"/>
-<rect x="720" y="128" width="210" height="56" rx="14" fill="#daf5eb"/>
-<text x="825" y="164" font-size="21" fill="#076c56" font-weight="700" text-anchor="middle">Python server</text>
-<path d="M825 184 v318" stroke="#076c56" stroke-width="2" stroke-dasharray="5 6"/>
-<text x="480" y="231" font-size="20" fill="#14283e" font-weight="500" text-anchor="middle">GET / HTTP/1.1</text>
-<path d="M138 244 H822 m-10 -7 l10 7 l-10 7" fill="none" stroke="#1359b1" stroke-width="3" stroke-linejoin="round"/>
-<text x="480" y="306" font-size="20" fill="#14283e" font-weight="500" text-anchor="middle">200 OK   +   index.html</text>
-<path d="M822 319 H138 m10 -7 l-10 7 l10 7" fill="none" stroke="#076c56" stroke-width="3" stroke-linejoin="round"/>
-<text x="480" y="381" font-size="20" fill="#14283e" font-weight="500" text-anchor="middle">HEAD /missing HTTP/1.1</text>
-<path d="M138 394 H822 m-10 -7 l10 7 l-10 7" fill="none" stroke="#1359b1" stroke-width="3" stroke-linejoin="round"/>
-<text x="480" y="456" font-size="20" fill="#14283e" font-weight="500" text-anchor="middle">404 File not found   ·   headers only</text>
-<path d="M822 469 H138 m10 -7 l-10 7 l10 7" fill="none" stroke="#076c56" stroke-width="3" stroke-linejoin="round"/>
+<text x="32" y="79" font-size="18" fill="#f3deae" font-weight="400" text-anchor="start">The same exchange is visible in the client and in the server log.</text>
+<g transform="translate(135 172)" stroke="#193e33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#fffdf3">
+<path fill="#d4e8e8" stroke="none" d="M-58 5 Q-72 -39 -16 -45 T57 -12 Q80 30 20 42 T-58 5"/>
+<path d="M-42 -29 H42 V28 H-42 Z M-42 -15 H42 M-27 -4 L-16 5 -27 14 M-9 14 H10"/><circle cx="40" cy="-29" r="6" fill="#f3b54c" stroke="none"/></g>
+<text x="135" y="240" font-size="19" fill="#28575c" font-weight="700" text-anchor="middle">curl</text>
+<path d="M135 253 v318" stroke="#28575c" stroke-width="2" stroke-dasharray="5 6"/>
+<g transform="translate(825 172)" stroke="#193e33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#fffdf3">
+<path fill="#d6e9ce" stroke="none" d="M-58 5 Q-72 -39 -16 -45 T57 -12 Q80 30 20 42 T-58 5"/>
+<path d="M-35 -28 H35 V-4 H-35 Z M-35 3 H35 V27 H-35 Z M-25 -16 H-11 M-25 15 H-11 M17 -16 H24 M17 15 H24"/><circle cx="40" cy="-29" r="6" fill="#f3b54c" stroke="none"/></g>
+<text x="825" y="240" font-size="19" fill="#285a3b" font-weight="700" text-anchor="middle">Python server</text>
+<path d="M825 253 v318" stroke="#285a3b" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="480" y="297" font-size="20" fill="#193e33" font-weight="500" text-anchor="middle">GET / HTTP/1.1</text>
+<path d="M138 310 H822 m-10 -7 l10 7 l-10 7" fill="none" stroke="#28575c" stroke-width="3" stroke-linejoin="round"/>
+<text x="480" y="372" font-size="20" fill="#193e33" font-weight="500" text-anchor="middle">200 OK   +   index.html</text>
+<path d="M822 385 H138 m10 -7 l-10 7 l10 7" fill="none" stroke="#285a3b" stroke-width="3" stroke-linejoin="round"/>
+<text x="480" y="447" font-size="20" fill="#193e33" font-weight="500" text-anchor="middle">HEAD /missing HTTP/1.1</text>
+<path d="M138 460 H822 m-10 -7 l10 7 l-10 7" fill="none" stroke="#28575c" stroke-width="3" stroke-linejoin="round"/>
+<text x="480" y="522" font-size="20" fill="#193e33" font-weight="500" text-anchor="middle">404 File not found   ·   headers only</text>
+<path d="M822 535 H138 m10 -7 l-10 7 l10 7" fill="none" stroke="#285a3b" stroke-width="3" stroke-linejoin="round"/>
 </svg>
