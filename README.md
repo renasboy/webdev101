@@ -23,7 +23,7 @@ The chapter numbers give the reading order. The labels identify steps on three p
 5. [Program organisation and structure](#pl-1) [PL - 1]
 6. [Variables](#pl-2) [PL - 2] — booleans, integers, floats, strings, lists and objects
 7. [Relational database management systems (RDBMS)](#rdbms)
-8. PostgreSQL administration — start, stop and connect [B2F - 1]
+8. [PostgreSQL administration](#b2f-1) — start, stop and connect [B2F - 1]
 9. Operations [PL - 3] — arithmetic and comparisons
 10. SQL [B2F - 2]
     - Define tables (DDL) with `CREATE TABLE` and `ALTER TABLE`
@@ -300,6 +300,58 @@ A **row** describes one item. A **column** holds one kind of information. Each t
 Follow `brand_id` from MacBook to the matching `id` in the brand table. You have just looked up its brand. A **foreign key** can enforce that every brand number used by a product exists in the brand table.
 
 **Try it.** If Apple changed its name, how many rows would you edit? Just one in the brand table. Both products still point to brand 10.
+
+<a id="b2f-1"></a>
+
+## 8. PostgreSQL administration
+
+Use a personal Debian or Ubuntu practice machine with systemd and administrator access. The service commands affect all local PostgreSQL databases. Skip them on a shared machine.
+
+### Install and start
+
+If PostgreSQL is missing, refresh the package list and install the server and command-line client. The `sudo` command runs a single command with elevated privileges. Your password will not appear as you type.
+
+```sh
+sudo apt update
+sudo apt install postgresql postgresql-client
+```
+
+Start the service and check whether it accepts connections.
+
+```sh
+sudo systemctl start postgresql
+pg_isready
+```
+
+Look for `accepting connections`. If you want to practise stopping the service, run `sudo systemctl stop postgresql`, repeat `pg_isready`, then start it again before continuing.
+
+<a id="b2f-1"></a>
+
+### Connect to PostgreSQL [B2F - 1]
+
+The server manages the data. The client, `psql`, lets you talk to it.
+
+On a fresh installation, create a database login matching your Linux username and give it ownership of a new practice database. Run these setup commands once from your regular account. The shell replaces `$(whoami)` with your username. The `-u postgres` option runs each setup command as the PostgreSQL administrator.
+
+```sh
+sudo -u postgres createuser "$(whoami)"
+sudo -u postgres createdb --owner="$(whoami)" webdevelopment
+```
+
+Connect as yourself. The default local setup on Debian and Ubuntu checks your Linux identity.
+
+```sh
+psql -d webdevelopment
+```
+
+The prompt should change to `webdevelopment=>`. Ask which database and user you are connected as, then quit with `\q`.
+
+```text
+\conninfo
+\q
+```
+
+You are back in the shell. The database server keeps running.
 
 ## License
 
