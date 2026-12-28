@@ -29,7 +29,7 @@ The chapter numbers give the reading order. The labels identify steps on three p
     - Define tables (DDL) with `CREATE TABLE` and `ALTER TABLE`
     - Read and change data with `SELECT`, `INSERT`, `UPDATE` and `DELETE`
 11. [Flow control](#pl-4) [PL - 4] — conditions (if, else if, else) and loops (for, while, do while)
-12. Simulate the server side with shell scripts [B2F - 3]
+12. [Simulate the server side with shell scripts](#b2f-3) [B2F - 3]
 13. AJAX requests with plain JavaScript [F2B - 5]
 14. Scope [PL - 5] — global and local variables in functions and methods
 15. Angular — build a component and add an HTTP service [F2B - 6]
@@ -509,6 +509,60 @@ do
     ask for a quantity
 while the quantity is negative
 ```
+
+<a id="b2f-3"></a>
+
+## 12. Simulate the server side with shell scripts [B2F - 3]
+
+How can a browser read our catalogue without logging into PostgreSQL? Start by making a snapshot. A shell script will ask PostgreSQL for the products and write the answer to a file.
+
+In a terminal, create a fresh lab directory and a folder for the files the browser can request. Keep the script outside that folder.
+
+```sh
+mkdir -p catalogue/public
+cd catalogue
+```
+
+For the next examples, copy each block including the first and last lines. The shell saves everything between them in the named file. The final `EOF` must be on its own line. This replaces any file with that name.
+
+```sh
+cat > export.sh <<'EOF'
+#!/bin/sh
+set -eu
+products=$(psql -XAt -v ON_ERROR_STOP=1 -d webdevelopment -c "
+    SELECT COALESCE(json_agg(p ORDER BY p.id), '[]'::json)
+    FROM (SELECT id, name, quantity FROM product) AS p;
+")
+printf '%s\n' "$products" > public/products.json
+EOF
+```
+
+The inner SELECT picks the columns. PostgreSQL gives each row the short name `p`. The function `json_agg` collects those rows into a JSON list in ID order. If there are no rows, `COALESCE` supplies an empty list.
+
+The psql options `-XAt` skip personal settings and remove table formatting and headings. The script stops on a query error before replacing the snapshot.
+
+Run the script and inspect its output.
+
+```sh
+sh export.sh
+cat public/products.json
+```
+
+JSON is a text format for exchanging data. Square brackets hold a list and braces group the fields of each product. Your spacing may differ.
+
+```json
+[{"id":1,"name":"iMac","quantity":2},{"id":2,"name":"Keyboard","quantity":5}]
+```
+
+If you skipped PostgreSQL, save the [sample snapshot](examples/catalogue/public/products.json) as `public/products.json` and continue.
+
+Start the server from the catalogue directory. The `--directory` option selects the public folder.
+
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1 --directory public
+```
+
+Open [the product list](http://127.0.0.1:8080/products.json). Leave the server running. Each request reads the saved file. Changes in PostgreSQL only appear after you run the export again.
 
 ## License
 
