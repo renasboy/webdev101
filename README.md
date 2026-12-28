@@ -5,9 +5,19 @@ What happens between typing a web address and seeing a list of products?
 This short course began in 2023 when a father and daughter explored that question together on the GNU/Linux command line.
 
 - **Front to Back (F2B)** — Follow a request from the browser to the server.
-- **Back to Front (B2F)** — Start with a row in PostgreSQL and use Python and Django to make it available to the browser.
+- **Back to Front (B2F)** — Start with a PostgreSQL row and export a snapshot. Later, serve live data from SQLite with Django.
 
 The two paths meet at an API, where the browser asks for products and the server returns data.
+
+<a id="architecture"></a>
+
+## Architecture
+
+![Course paths from DNS to HTTP, PostgreSQL snapshots to JavaScript, and SQLite through Django to Angular or Vue](diagrams/architecture.svg)
+
+[Open the full map](diagrams/architecture.svg) · [HTTP](#http) · [Snapshot](#b2f-3) · [Python API](#b2f-4) · [Live catalogue](#django) · [Glossary](#glossary)
+
+Blue marks client-side exercises, green marks data and storage, purple marks HTTP responses and APIs, and orange marks programming logic. Follow one row at a time. Chapters 15 and 16 use copies of the snapshot until chapter 18 switches both clients to Django.
 
 ## ROADMAP
 
@@ -38,15 +48,17 @@ The chapter numbers give the reading order. The labels identify steps on three p
 18. [Django](#django)
     - Create a project and an API app
     - Introduce Django REST framework
-    - Models, views and serializers [B2F - 5]
+    - [Models, views and serializers](#b2f-5) [B2F - 5]
     - Run migrations with SQLite
-    - Django admin [B2F - 6]
+    - [Django admin](#b2f-6) [B2F - 6]
     - Cross-Origin Resource Sharing (CORS)
 19. [Introduction to binary](#pl-6) [PL - 6]
 
 <a id="intro"></a>
 
 ## 1. Introduction to web development and the terminal
+
+[Course map](#architecture) · [Roadmap](#roadmap)
 
 The **frontend** runs in the browser. The **backend** handles requests on the server. An **API** (application programming interface) defines how the two communicate. For example, the frontend can ask for a product list without knowing how the backend stores it.
 
@@ -60,6 +72,10 @@ You will use a separate directory for the web server later.
 <a id="f2b-1"></a>
 
 ## 2. Find an address with DNS [F2B - 1]
+
+[Course map](#architecture) · [Roadmap](#roadmap)
+
+![dig asks a resolver for an IPv4 address and receives the available records](diagrams/dns.svg)
 
 A domain name is easy to remember. Computers use IP addresses to reach each other.
 Use `dig` to ask the Domain Name System (DNS) for an IPv4 address.
@@ -84,6 +100,10 @@ If your shell reports `dig: command not found`, Debian and Ubuntu provide it in 
 <a id="http"></a>
 
 ## 3. HTTP protocol
+
+[Course map](#architecture) · [Roadmap](#roadmap)
+
+![GET returns a page and HEAD checks a missing path without a response body](diagrams/http.svg)
 
 A browser acts as a **client**. It sends a request to a **server**, which replies with a status, headers and usually a body. HTTP defines how they exchange these messages.
 
@@ -110,6 +130,8 @@ A port tells the client which service to contact. HTTP normally uses port 80 and
 <a id="requests"></a>
 
 ## 4. HTTP requests
+
+[Course map](#architecture) · [Roadmap](#roadmap)
 
 ### Set up a local server
 
@@ -207,6 +229,8 @@ This time curl should report a connection failure. With no server listening, the
 
 ## 5. Program organisation and structure [PL - 1]
 
+[Course map](#architecture) · [Roadmap](#roadmap)
+
 A program is a sequence of instructions. Start by writing the steps in ordinary language. This is called **pseudocode**. Read it from top to bottom.
 
 ```text
@@ -230,6 +254,8 @@ Next, we will give values names so we can reuse them.
 <a id="pl-2"></a>
 
 ## 6. Variables [PL - 2]
+
+[Course map](#architecture) · [Roadmap](#roadmap)
 
 A variable gives a value a name. Suppose a shop has three keyboards. We can describe the stock in pseudocode.
 
@@ -276,6 +302,10 @@ The quotes keep the two words together. These shell variables hold text and disa
 
 ## 7. Relational database management systems (RDBMS)
 
+[Course map](#architecture) · [Roadmap](#roadmap)
+
+![Two products refer to the Apple brand using ID 10](diagrams/relations.svg)
+
 A database keeps data available after your program exits. PostgreSQL is a relational database management system. It organises data in tables and lets us ask questions using SQL (Structured Query Language).
 
 Imagine two tables on paper.
@@ -305,6 +335,8 @@ Follow `brand_id` from MacBook to the matching `id` in the brand table. You have
 
 ## 8. PostgreSQL administration
 
+[Course map](#architecture) · [Roadmap](#roadmap)
+
 Use a personal Debian or Ubuntu practice machine with systemd and administrator access. The service commands affect all local PostgreSQL databases. Skip them on a shared machine.
 
 ### Install and start
@@ -324,8 +356,6 @@ pg_isready
 ```
 
 Look for `accepting connections`. If you want to practise stopping the service, run `sudo systemctl stop postgresql`, repeat `pg_isready`, then start it again before continuing.
-
-<a id="b2f-1"></a>
 
 ### Connect to PostgreSQL [B2F - 1]
 
@@ -357,6 +387,8 @@ You are back in the shell. The database server keeps running.
 
 ## 9. Operations [PL - 3]
 
+[Course map](#architecture) · [Roadmap](#roadmap)
+
 A shop receives two boxes of three keyboards and sells one keyboard. How many remain?
 
 In the shell, `$(( ... ))` evaluates integer arithmetic. Multiplication uses `*` and subtraction uses `-`.
@@ -386,6 +418,8 @@ Expect 1, 1 and 0. Here `==` compares two values. In the first exercise, `=` ass
 <a id="b2f-2"></a>
 
 ## 10. SQL [B2F - 2]
+
+[Course map](#architecture) · [Roadmap](#roadmap)
 
 Connect again with `psql -d webdevelopment`. Check `\conninfo` before making changes. Use only the practice database from chapter 8. Run the following examples in order, once. End each SQL statement with a semicolon so psql knows when to send it.
 
@@ -455,6 +489,8 @@ The two names are still there. Keep this table for the shell scripting exercise 
 
 ## 11. Flow control [PL - 4]
 
+[Course map](#architecture) · [Roadmap](#roadmap)
+
 In chapter 9 we asked whether a product was in stock. Now let the answer decide what the program does.
 
 ### Choose a path
@@ -514,6 +550,8 @@ while the quantity is negative
 
 ## 12. Simulate the server side with shell scripts [B2F - 3]
 
+[Course map](#architecture) · [Roadmap](#roadmap)
+
 How can a browser read our catalogue without logging into PostgreSQL? Start by making a snapshot. A shell script will ask PostgreSQL for the products and write the answer to a file.
 
 In a terminal, create a fresh lab directory and a folder for the files the browser can request. Keep the script outside that folder.
@@ -567,6 +605,8 @@ Open [the product list](http://127.0.0.1:8080/products.json). Leave the server r
 <a id="f2b-5"></a>
 
 ## 13. AJAX requests with plain JavaScript [F2B - 5]
+
+[Course map](#architecture) · [Roadmap](#roadmap)
 
 Can we change part of a page without reloading it? This technique is called AJAX (Asynchronous JavaScript and XML). We will use JSON for the data.
 
@@ -649,6 +689,8 @@ mv public/saved.json public/products.json
 
 ## 14. Scope [PL - 5]
 
+[Course map](#architecture) · [Roadmap](#roadmap)
+
 Scope determines where a name can be used. In our [catalogue script](examples/catalogue/public/products.js), `list` is declared outside the function. The function can use it every time you click. The name `item` exists only inside the loop body.
 
 Open the catalogue in your browser. Open Developer Tools with F12 and choose **Console**. Type the following JavaScript there, one line at a time.
@@ -690,6 +732,8 @@ Stop the server with Ctrl+C in the first terminal when you finish.
 <a id="angular"></a>
 
 ## 15. Angular [F2B - 6]
+
+[Course map](#architecture) · [Roadmap](#roadmap)
 
 In chapter 13 we created each list item ourselves. A **component** combines a template describing the page with code supplying its data. We will build the same component twice, first in Angular and then in Vue.
 
@@ -780,6 +824,8 @@ Stop the server with Ctrl+C and run `cd ..` to return to `catalogue`.
 <a id="vue"></a>
 
 ## 16. Vue [F2B - 6]
+
+[Course map](#architecture) · [Roadmap](#roadmap)
 
 Start in `catalogue`. Use the Vue project generator and choose JavaScript with no optional features or example code. If asked about a package manager, choose npm. Skip automatic installation if offered.
 
@@ -872,6 +918,8 @@ Stop the server and run `cd ..` to return to `catalogue`.
 
 ## 17. A single-file API in plain Python [B2F - 4]
 
+[Course map](#architecture) · [Roadmap](#roadmap)
+
 In chapter 12 the server returned a file. Now it will run Python for each GET request. We will keep the file as input and add a question the client can ask. Which products have at least three units left?
 
 Start in `catalogue`. Check that `cat public/products.json` shows the two products. Create a local practice server using Python's standard library.
@@ -928,6 +976,8 @@ Stop the server with Ctrl+C. Django will use the same port and the same list add
 
 ## 18. Django
 
+[Course map](#architecture) · [Roadmap](#roadmap)
+
 Let's change stock levels without editing a JSON file. Django will store the products in SQLite and provide an administration page. Django REST framework (DRF) will serve the product list.
 
 ### Create a project and an app
@@ -959,6 +1009,8 @@ cat >> config/settings.py <<'EOF'
 INSTALLED_APPS += ["rest_framework", "shop"]
 EOF
 ```
+
+<a id="b2f-5"></a>
 
 ### Models, views and serializers [B2F - 5]
 
@@ -1032,6 +1084,8 @@ ls db.sqlite3
 
 This new database starts empty. The PostgreSQL table from chapter 10 stays separate.
 
+<a id="b2f-6"></a>
+
 ### Django admin [B2F - 6]
 
 Register the product model so it appears in the admin page.
@@ -1061,6 +1115,8 @@ curl -H 'Accept: application/json' http://127.0.0.1:8000/product/
 Expect `[]`. Open [Django admin](http://127.0.0.1:8000/admin/), sign in and choose **Products → Add product**. Save iMac with quantity 2, then Keyboard with quantity 5. Repeat the curl command. Where did the two IDs come from?
 
 ### Meet in the middle
+
+![Saving stock in admin and requesting the changed quantity from Django](diagrams/live.svg)
 
 The browser treats different ports as different origins. Angular uses 4200, Vue uses 5173 and Django uses 8000. Cross-Origin Resource Sharing (CORS) lets the server tell a browser which other origins may read its responses.
 
@@ -1105,6 +1161,8 @@ Stop each server with Ctrl+C. In the backend terminal run `deactivate` to leave 
 <a id="pl-6"></a>
 
 ## 19. Introduction to binary [PL - 6]
+
+[Course map](#architecture) · [Roadmap](#roadmap)
 
 What changed when we sold one keyboard? We saw the quantity go from 5 to 4. Let's write those numbers using only two digits, 0 and 1.
 
@@ -1156,6 +1214,29 @@ JSON.parse('{"quantity":"5"}').quantity + 1
 ```
 
 The first expression gives 6. The second joins two pieces of text and gives `"51"`. That small difference takes us back to [variables and types](#pl-2).
+
+## Glossary
+
+| Term | In this course |
+| --- | --- |
+| [API](#b2f-4) | An application programming interface defines what a client can request and what the server returns. |
+| [Boolean](#pl-2) | A value that is either true or false. |
+| [Client](#http) | A program such as curl or a browser that sends requests. |
+| [Component](#angular) | A piece of a user interface with its own template and behaviour. |
+| [Database](#rdbms) | An organised collection of data, such as the products in our shop. |
+| [DNS](#f2b-1) | The Domain Name System lets us look up records for a name, including IP addresses. |
+| [Function](#pl-5) | A reusable group of instructions that can accept input and return a result. |
+| [HTTP](#http) | The rules clients and servers use to exchange requests and responses. |
+| [JSON](#b2f-3) | A text format for exchanging values, including lists and objects. |
+| [Loop](#pl-4) | Instructions that repeat for each item or while a condition holds. |
+| [Method](#pl-5) | A function attached to an object. In HTTP, a method names an action such as GET. |
+| [Port](#http) | A number that helps a client reach a service on a host. |
+| [Scope](#pl-5) | The part of a program where a particular name is available. |
+| [Server](#requests) | A program that listens for requests and sends responses. |
+| [Shell](#intro) | The program interpreting the commands you type. |
+| [SQL](#b2f-2) | Structured Query Language, used to define tables and work with their rows. |
+| [Terminal](#intro) | The text interface where you interact with the shell. |
+| [Variable](#pl-2) | A name you use to refer to a value. |
 
 ## License
 
