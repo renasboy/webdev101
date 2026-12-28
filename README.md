@@ -35,7 +35,7 @@ The chapter numbers give the reading order. The labels identify steps on three p
 15. [Angular](#angular) — build a component and add an HTTP service [F2B - 6]
 16. [Vue](#vue) — build a component and add an HTTP service [F2B - 6]
 17. [A single-file API in plain Python](#b2f-4) [B2F - 4]
-18. Django
+18. [Django](#django)
     - Create a project and an API app
     - Introduce Django REST framework
     - Models, views and serializers [B2F - 5]
@@ -923,6 +923,184 @@ With the original stock levels, only Keyboard qualifies. Find the comparison in 
 **Try it.** Replace 3 with 6, then with `three`. Compare an empty list with status 200 to an invalid request with status 400. A valid question can have no matching results.
 
 Stop the server with Ctrl+C. Django will use the same port and the same list address. The minimum filter belongs to this Python exercise.
+
+<a id="django"></a>
+
+## 18. Django
+
+Let's change stock levels without editing a JSON file. Django will store the products in SQLite and provide an administration page. Django REST framework (DRF) will serve the product list.
+
+### Create a project and an app
+
+Start in `catalogue`. Use Python 3.12 or 3.13 for this exercise. Check with `python3 --version`. Create a separate directory and a virtual environment so the packages stay inside the project.
+
+```sh
+mkdir backend
+cd backend
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install 'Django>=5.2,<5.3' djangorestframework django-cors-headers
+```
+
+If Debian or Ubuntu reports that venv is unavailable, install `python3-venv` and repeat the environment setup. When returning in a new terminal, enter `catalogue/backend` and activate the environment again.
+
+The project holds the settings. An app handles one part of the project, in this case the shop. The final dot creates the project in the current directory.
+
+```sh
+python -m django startproject config .
+python manage.py startapp shop
+```
+
+Register the app and DRF by appending to the generated settings. The double arrow appends to a file. Run this block once.
+
+```sh
+cat >> config/settings.py <<'EOF'
+
+INSTALLED_APPS += ["rest_framework", "shop"]
+EOF
+```
+
+### Models, views and serializers [B2F - 5]
+
+A **model** describes stored data. Django supplies an ID for each product. The string method gives the product a readable name in the admin page.
+
+```sh
+cat > shop/models.py <<'EOF'
+from django.db import models
+
+class Product(models.Model):
+    name = models.CharField(max_length=64)
+    quantity = models.PositiveIntegerField(default=0)
+
+    def __str__(self):
+        return self.name
+EOF
+```
+
+A **serializer** selects the fields the client receives. Compare these names with the three fields in the Angular product type.
+
+```sh
+cat > shop/serializers.py <<'EOF'
+from rest_framework import serializers
+from .models import Product
+
+class ProductSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Product
+        fields = ["id", "name", "quantity"]
+EOF
+```
+
+A **view** handles the request. This read-only view retrieves products in ID order and uses the serializer for each row.
+
+```sh
+cat > shop/views.py <<'EOF'
+from rest_framework.generics import ListAPIView
+from .models import Product
+from .serializers import ProductSerializer
+
+class ProductList(ListAPIView):
+    queryset = Product.objects.order_by("id")
+    serializer_class = ProductSerializer
+EOF
+```
+
+Connect the view to the same address we used in chapter 17. Keep the route for the administration page.
+
+```sh
+cat > config/urls.py <<'EOF'
+from django.contrib import admin
+from django.urls import path
+from shop.views import ProductList
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("product/", ProductList.as_view()),
+]
+EOF
+```
+
+### Create the SQLite tables
+
+A migration records a database change. The first command prepares it. The second applies it, including Django's own tables.
+
+```sh
+python manage.py makemigrations shop
+python manage.py migrate
+ls db.sqlite3
+```
+
+This new database starts empty. The PostgreSQL table from chapter 10 stays separate.
+
+### Django admin [B2F - 6]
+
+Register the product model so it appears in the admin page.
+
+```sh
+cat > shop/admin.py <<'EOF'
+from django.contrib import admin
+from .models import Product
+
+admin.site.register(Product)
+EOF
+```
+
+Create a local administrator. Choose your own username and password. Then start the development server.
+
+```sh
+python manage.py createsuperuser
+python manage.py runserver 127.0.0.1:8000
+```
+
+Use a second terminal to inspect the empty list.
+
+```sh
+curl -H 'Accept: application/json' http://127.0.0.1:8000/product/
+```
+
+Expect `[]`. Open [Django admin](http://127.0.0.1:8000/admin/), sign in and choose **Products → Add product**. Save iMac with quantity 2, then Keyboard with quantity 5. Repeat the curl command. Where did the two IDs come from?
+
+### Meet in the middle
+
+The browser treats different ports as different origins. Angular uses 4200, Vue uses 5173 and Django uses 8000. Cross-Origin Resource Sharing (CORS) lets the server tell a browser which other origins may read its responses.
+
+Stop Django with Ctrl+C. In `backend`, append these settings once. The middleware adds the response headers for our two local clients.
+
+```sh
+cat >> config/settings.py <<'EOF'
+
+INSTALLED_APPS += ["corsheaders"]
+MIDDLEWARE.insert(0, "corsheaders.middleware.CorsMiddleware")
+CORS_ALLOWED_ORIGINS = [
+    "http://127.0.0.1:4200",
+    "http://127.0.0.1:5173",
+]
+EOF
+python manage.py check
+python manage.py runserver 127.0.0.1:8000
+```
+
+Leave Django running. In another terminal, enter `catalogue`. On GNU/Linux, use sed to replace the snapshot address in both clients. The `.bak` suffix keeps a copy of each original file. Run this replacement once.
+
+```sh
+sed -i.bak 's|/products.json|http://127.0.0.1:8000/product/|g' angular-shop/src/main.ts vue-shop/src/products.js
+```
+
+Start either client from `catalogue`. The parentheses keep the directory change inside the command. To run both, use separate terminals.
+
+```sh
+(cd angular-shop && npm start -- --host 127.0.0.1 --port 4200)
+```
+
+```sh
+(cd vue-shop && npm run dev -- --host 127.0.0.1 --port 5173 --strictPort)
+```
+
+Open [Angular](http://127.0.0.1:4200) or [Vue](http://127.0.0.1:5173) using these exact addresses. Click **Load products**. In the admin page, change the Keyboard quantity from 5 to 4 and save. Click **Load products** again.
+
+If you see **Keyboard (4)**, you have followed a change all the way from a database row to a browser. Find the corresponding GET request in Django's terminal. The snapshot still says 5.
+
+Stop each server with Ctrl+C. In the backend terminal run `deactivate` to leave the virtual environment. Keep the generated settings, local database and credentials on your machine.
 
 ## License
 
