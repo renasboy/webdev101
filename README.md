@@ -25,7 +25,7 @@ The chapter numbers give the reading order. The labels identify steps on three p
 7. [Relational database management systems (RDBMS)](#rdbms)
 8. [PostgreSQL administration](#b2f-1) — start, stop and connect [B2F - 1]
 9. [Operations](#pl-3) [PL - 3] — arithmetic and comparisons
-10. SQL [B2F - 2]
+10. [SQL](#b2f-2) [B2F - 2]
     - Define tables (DDL) with `CREATE TABLE` and `ALTER TABLE`
     - Read and change data with `SELECT`, `INSERT`, `UPDATE` and `DELETE`
 11. Flow control [PL - 4] — conditions (if, else if, else) and loops (for, while, do while)
@@ -382,6 +382,74 @@ echo $((remaining < 3))
 Expect 1, 1 and 0. Here `==` compares two values. In the first exercise, `=` assigned a value.
 
 **Try it.** Change `sold` to 6, recalculate `remaining` and repeat the comparisons. Which answers change?
+
+<a id="b2f-2"></a>
+
+## 10. SQL [B2F - 2]
+
+Connect again with `psql -d webdevelopment`. Check `\conninfo` before making changes. Use only the practice database from chapter 8. Run the following examples in order, once. End each SQL statement with a semicolon so psql knows when to send it.
+
+### Define the table
+
+Data definition language (DDL) describes the structure. Start with an integer identifier and a name of up to 64 characters. Then add a quantity column with a default of zero.
+
+```sql
+CREATE TABLE product (
+    id integer PRIMARY KEY,
+    name varchar(64) NOT NULL
+);
+
+ALTER TABLE product ADD COLUMN quantity integer NOT NULL DEFAULT 0;
+```
+
+Type `\d product` on its own line to inspect the columns. Like `\conninfo`, this is a psql command and needs no semicolon.
+
+### Add and read rows
+
+Data manipulation language (DML) lets us add, change and remove rows. Insert three products, then use SELECT to read them in order.
+
+```sql
+INSERT INTO product (id, name, quantity) VALUES
+    (1, 'MacBook', 2),
+    (2, 'Keyboard', 5),
+    (3, 'Test item', 0);
+
+SELECT * FROM product ORDER BY id;
+```
+
+The star selects every column. Try asking for just the names of products in stock.
+
+```sql
+SELECT name FROM product WHERE quantity > 0 ORDER BY id;
+```
+
+The comparison from chapter 9 now runs once for each row. Which product was left out?
+
+### Change and remove rows
+
+Before using UPDATE or DELETE, check which rows match with SELECT. Without a WHERE clause, either command affects every row.
+
+```sql
+SELECT * FROM product WHERE id = 1;
+UPDATE product SET name = 'iMac' WHERE id = 1;
+
+SELECT * FROM product WHERE id = 3;
+DELETE FROM product WHERE id = 3;
+
+SELECT * FROM product ORDER BY id;
+```
+
+You should have two rows left. The iMac has quantity 2 and the Keyboard has quantity 5.
+
+### Ask the same question from the shell
+
+Leave psql with `\q`. Use `-c` to send one query and `-t` to omit the column heading and row count.
+
+```sh
+psql -d webdevelopment -t -c "SELECT name FROM product ORDER BY id;"
+```
+
+The two names are still there. Keep this table for the shell scripting exercise in chapter 12.
 
 ## License
 
