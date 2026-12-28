@@ -9,7 +9,47 @@ This short course began in 2023 when a father and daughter explored that questio
 
 The two paths meet at an API, where the browser asks for products and the server returns data.
 
-## 1. Start in the terminal
+## ROADMAP
+
+The chapter numbers give the reading order. The labels identify steps on three paths. **F2B** follows the client, **B2F** follows the data from the database, and **PL** covers programming logic. Angular and Vue share one step because they perform the same job.
+
+1. [Introduction to web development and the terminal](#intro)
+2. [DNS resolution with dig](#f2b-1) [F2B - 1]
+3. [HTTP protocol](#http) — status codes, methods and standard ports
+4. [HTTP requests](#requests)
+   - [Telnet](#f2b-2) [F2B - 2]
+   - [curl](#f2b-3) [F2B - 3]
+   - [Local Python web server and plain HTML](#f2b-4) [F2B - 4]
+5. [Program organisation and structure](#pl-1) [PL - 1]
+6. Variables [PL - 2] — booleans, integers, floats, strings, lists and objects
+7. Relational database management systems (RDBMS)
+8. PostgreSQL administration — start, stop and connect [B2F - 1]
+9. Operations [PL - 3] — arithmetic and comparisons
+10. SQL [B2F - 2]
+    - Define tables (DDL) with `CREATE TABLE` and `ALTER TABLE`
+    - Read and change data with `SELECT`, `INSERT`, `UPDATE` and `DELETE`
+11. Flow control [PL - 4] — conditions (if, else if, else) and loops (for, while, do while)
+12. Simulate the server side with shell scripts [B2F - 3]
+13. AJAX requests with plain JavaScript [F2B - 5]
+14. Scope [PL - 5] — global and local variables in functions and methods
+15. Angular — build a component and add an HTTP service [F2B - 6]
+16. Vue — build a component and add an HTTP service [F2B - 6]
+17. A single-file API in plain Python [B2F - 4]
+18. Django
+    - Create a project and an API app
+    - Introduce Django REST framework
+    - Models, views and serializers [B2F - 5]
+    - Run migrations with SQLite
+    - Django admin [B2F - 6]
+    - Cross-Origin Resource Sharing (CORS)
+19. Introduction to binary [PL - 6]
+
+<a id="intro"></a>
+
+## 1. Introduction to web development and the terminal
+
+The **frontend** runs in the browser. The **backend** handles requests on the server. An **API** (application programming interface) defines how the two communicate. For example, the frontend can ask for a product list without knowing how the backend stores it.
+
 
 Open a terminal. The shell is the program inside it that reads your commands.
 Type each command on its own line and press Enter. No programming experience is required.
@@ -17,7 +57,9 @@ Type each command on its own line and press Enter. No programming experience is 
 Run `pwd` to print the directory you are in. Run `ls` to list its contents.
 You will use a separate directory for the web server later.
 
-## 2. Find an address with DNS · F2B
+<a id="f2b-1"></a>
+
+## 2. Find an address with DNS [F2B - 1]
 
 A domain name is easy to remember. Computers use IP addresses to reach each other.
 Use `dig` to ask the Domain Name System (DNS) for an IPv4 address.
@@ -39,13 +81,37 @@ Try `example.com` as well. If you see no address, run the full command again and
 
 If your shell reports `dig: command not found`, Debian and Ubuntu provide it in the `dnsutils` package. You can also continue with the local experiment below.
 
-## 3. See an HTTP request and response · F2B
+<a id="http"></a>
+
+## 3. HTTP protocol
 
 A browser acts as a **client**. It sends a request to a **server**, which replies with a status, headers and usually a body. HTTP defines how they exchange these messages.
 
+### Status codes
+
+The first digit gives the result category.
+
+| Range | Meaning | Example |
+| --- | --- | --- |
+| 1xx | Information | 100 Continue |
+| 2xx | Success | 200 OK |
+| 3xx | Redirection | 301 Moved Permanently |
+| 4xx | Client error | 404 Not Found |
+| 5xx | Server error | 500 Internal Server Error |
+
+### Methods
+
+A method describes what the client wants to do. GET reads a resource. HEAD asks for the same response without the body. POST submits data for processing, PUT creates or replaces a resource at a chosen address, and DELETE asks to remove it.
+
+### Standard ports
+
 A port tells the client which service to contact. HTTP normally uses port 80 and encrypted HTTPS uses 443. For this experiment, use port 8080 on your own computer.
 
-### Serve one page
+<a id="requests"></a>
+
+## 4. HTTP requests
+
+### Set up a local server
 
 You need Python 3 and curl. Check both tools before starting.
 
@@ -74,17 +140,39 @@ Start Python's built-in development server in this directory. Binding it to `127
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-Leave this terminal open. Visit [http://127.0.0.1:8080/](http://127.0.0.1:8080/) in your browser. You should see the heading. Look back at the terminal for a line containing `GET /`.
+Leave this terminal open. It will log each request. Use a second terminal for the next two steps.
 
-### Inspect the response
+<a id="f2b-2"></a>
 
-Open a second terminal. Use `curl` to request the same page. The lowercase `-i` includes the response headers.
+### Type a request with Telnet [F2B - 2]
+
+Telnet lets you type directly into a connection. Use it here only for plain HTTP on your own computer. If `telnet` is unavailable, continue with curl.
+
+```sh
+telnet 127.0.0.1 8080
+```
+
+Once connected, type these two lines. Press Enter **twice** after the second line. The empty line ends the headers.
+
+```http
+GET / HTTP/1.1
+Host: 127.0.0.1:8080
+
+```
+
+The first line asks for the root path (`/`). The second identifies the host. Look for `200 OK` and the HTML heading. Python closes the connection after sending the page.
+
+<a id="f2b-3"></a>
+
+### Repeat the request with curl [F2B - 3]
+
+Use `curl` to request the same page. The lowercase `-i` includes the response headers.
 
 ```sh
 curl -i http://127.0.0.1:8080/
 ```
 
-Find `200 OK`, then `Content-Type`, then the HTML after the blank line. The browser displayed a heading. Here you can see the text it received.
+Find `200 OK`, then `Content-Type`, then the HTML after the blank line. The text after the blank line is the response body.
 
 Now request a file that does not exist. Uppercase `-I` sends a HEAD request, which asks for headers without the body.
 
@@ -94,13 +182,50 @@ curl -I http://127.0.0.1:8080/missing
 
 A `404` means the server answered but could not find that resource.
 
+<a id="f2b-4"></a>
+
+### See what Python serves [F2B - 4]
+
+Visit [http://127.0.0.1:8080/](http://127.0.0.1:8080/) in your browser. Python serves `index.html` for the directory. The browser displays the heading. Find `GET /` in the server terminal.
+
+In the first terminal, press Ctrl+C to return to the shell in your lab directory. Replace the heading and start the server again.
+
+```sh
+printf '%s\n' '<h1>Products</h1>' > index.html
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+
+The server reads the file on each request. If you edit it from another terminal, you can leave the server running.
+
+Refresh the browser and repeat the curl GET request. Which part of the response changed?
+
 **Try it.** In the first terminal press Ctrl+C to stop the server. Repeat the last curl command. What changed?
 
 This time curl should report a connection failure. With no server listening, there is no HTTP response and therefore no status code.
 
-## Coming next
+<a id="pl-1"></a>
 
-Follow a product list from a JSON file into a page with JavaScript. Then build the same list from PostgreSQL, expose it through Django and read it from Vue and Angular.
+## 5. Program organisation and structure [PL - 1]
+
+A program is a sequence of instructions. Start by writing the steps in ordinary language. This is called **pseudocode**. Read it from top to bottom.
+
+```text
+Display the heading "Products"
+Display the name "iMac"
+Display the name "Keyboard"
+```
+
+Predict the order of the three lines. Then try the same sequence in the shell. Each `printf` writes one line to the terminal. The `\n` starts a new line.
+
+```sh
+printf 'Products\n'
+printf 'iMac\n'
+printf 'Keyboard\n'
+```
+
+Move the first command to the end and run the sequence again. The shell follows the order you provide, even when the heading ends up below the products.
+
+Next, we will give values names so we can reuse them.
 
 ## License
 
