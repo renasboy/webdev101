@@ -30,7 +30,7 @@ The chapter numbers give the reading order. The labels identify steps on three p
     - Read and change data with `SELECT`, `INSERT`, `UPDATE` and `DELETE`
 11. [Flow control](#pl-4) [PL - 4] — conditions (if, else if, else) and loops (for, while, do while)
 12. [Simulate the server side with shell scripts](#b2f-3) [B2F - 3]
-13. AJAX requests with plain JavaScript [F2B - 5]
+13. [AJAX requests with plain JavaScript](#f2b-5) [F2B - 5]
 14. Scope [PL - 5] — global and local variables in functions and methods
 15. Angular — build a component and add an HTTP service [F2B - 6]
 16. Vue — build a component and add an HTTP service [F2B - 6]
@@ -563,6 +563,87 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 ```
 
 Open [the product list](http://127.0.0.1:8080/products.json). Leave the server running. Each request reads the saved file. Changes in PostgreSQL only appear after you run the export again.
+
+<a id="f2b-5"></a>
+
+## 13. AJAX requests with plain JavaScript [F2B - 5]
+
+Can we change part of a page without reloading it? This technique is called AJAX (Asynchronous JavaScript and XML). We will use JSON for the data.
+
+In a second terminal, enter the same `catalogue` directory. Run `ls public` and check for `products.json`.
+
+### Give the page a button
+
+The HTML below gives the button, status message and empty list an ID each. The script comes last so the elements exist when JavaScript starts.
+
+```sh
+cat > public/index.html <<'EOF'
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Catalogue</title>
+<h1>Products</h1>
+<button id="load">Load products</button>
+<p id="status" role="status"></p>
+<ul id="products"></ul>
+<script src="products.js"></script>
+</html>
+EOF
+```
+
+### Ask for products on demand
+
+The three selectors find the elements by ID. A click calls `loadProducts`. Inside this function, `await` lets the browser do other work while it waits for the response. A loop creates one list item per product.
+
+```sh
+cat > public/products.js <<'EOF'
+const list = document.querySelector('#products');
+const message = document.querySelector('#status');
+const button = document.querySelector('#load');
+
+async function loadProducts() {
+    button.disabled = true;
+    message.textContent = 'Loading…';
+    list.replaceChildren();
+    try {
+        const response = await fetch('products.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error(response.status);
+        const products = await response.json();
+        for (const product of products) {
+            const item = document.createElement('li');
+            item.textContent = product.name + ' (' + product.quantity + ')';
+            list.append(item);
+        }
+        message.textContent = 'Products: ' + products.length;
+    } catch (error) {
+        message.textContent = 'Could not load products. Check products.json.';
+        console.error(error);
+    } finally {
+        button.disabled = false;
+    }
+}
+
+button.addEventListener('click', loadProducts);
+EOF
+```
+
+Open [the catalogue](http://127.0.0.1:8080/) and watch the server terminal. Click **Load products**. Look for `GET /products.json` and check that the page shows iMac (2) and Keyboard (5).
+
+Click again. The browser asks for the data again. The list still has two items because `replaceChildren()` clears it first.
+
+**Try a missing file.** In the second terminal, rename the snapshot with `mv`.
+
+```sh
+mv public/products.json public/saved.json
+```
+
+Click again. Compare the message on the page with the 404 in the server terminal. The code checks `response.ok` and sends the failure to `catch`. The `finally` block enables the button after either outcome.
+
+Restore the file and click again without refreshing the page.
+
+```sh
+mv public/saved.json public/products.json
+```
 
 ## License
 
