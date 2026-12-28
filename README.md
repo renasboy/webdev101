@@ -33,7 +33,7 @@ The chapter numbers give the reading order. The labels identify steps on three p
 13. [AJAX requests with plain JavaScript](#f2b-5) [F2B - 5]
 14. [Scope](#pl-5) [PL - 5] — global and local variables in functions and methods
 15. [Angular](#angular) — build a component and add an HTTP service [F2B - 6]
-16. Vue — build a component and add an HTTP service [F2B - 6]
+16. [Vue](#vue) — build a component and add an HTTP service [F2B - 6]
 17. A single-file API in plain Python [B2F - 4]
 18. Django
     - Create a project and an API app
@@ -776,6 +776,97 @@ npm start -- --host 127.0.0.1 --port 4200
 Click **Load products**. Find the two names from chapter 10. The loop uses each product ID to recognise the same row on later requests.
 
 Stop the server with Ctrl+C and run `cd ..` to return to `catalogue`.
+
+<a id="vue"></a>
+
+## 16. Vue [F2B - 6]
+
+Start in `catalogue`. Use the Vue project generator and choose JavaScript with no optional features or example code. If asked about a package manager, choose npm. Skip automatic installation if offered.
+
+```sh
+npm create vue@latest vue-shop
+cd vue-shop
+npm install
+mkdir -p public
+cp ../public/products.json public/products.json
+```
+
+### Create a component
+
+Vue keeps a component in a file ending in `.vue`. Start with just the template.
+
+```sh
+cat > src/App.vue <<'EOF'
+<template>
+  <h1>Products</h1>
+</template>
+EOF
+npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+Open [the Vue shop](http://127.0.0.1:5173). Check the heading and stop the server with Ctrl+C.
+
+### Add an HTTP service
+
+Use the browser's fetch function from chapter 13. Put the request in its own file so the component can call it by name.
+
+```sh
+cat > src/products.js <<'EOF'
+export async function loadProducts() {
+  const response = await fetch('/products.json');
+  if (!response.ok) throw new Error(response.status);
+  return response.json();
+}
+EOF
+```
+
+A Vue `ref` holds a value that the template follows. Inside JavaScript we change its `.value`. Inside the template Vue reads the value for us.
+
+```sh
+cat > src/App.vue <<'EOF'
+<script setup>
+import { ref } from 'vue'
+import { loadProducts } from './products.js'
+
+const products = ref([])
+const error = ref('')
+
+async function load() {
+  try {
+    products.value = await loadProducts()
+    error.value = ''
+  } catch {
+    error.value = 'Could not load products.'
+  }
+}
+</script>
+
+<template>
+  <h1>Products</h1>
+  <button @click="load">Load products</button>
+  <p>{{ error }}</p>
+  <ul>
+    <li v-for="product in products" :key="product.id">
+      {{ product.name }} ({{ product.quantity }})
+    </li>
+  </ul>
+</template>
+EOF
+npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+Click **Load products**. Compare the two implementations.
+
+| Task | Angular | Vue |
+| --- | --- | --- |
+| Listen for a click | `(click)` | `@click` |
+| Hold the list | `signal` | `ref` |
+| Repeat a list item | `@for` | `v-for` |
+| Identify a row | `track product.id` | `:key="product.id"` |
+
+Both clients expect the same three fields. Can we change where the data comes from without changing either template?
+
+Stop the server and run `cd ..` to return to `catalogue`.
 
 ## License
 
