@@ -34,7 +34,7 @@ The chapter numbers give the reading order. The labels identify steps on three p
 14. [Scope](#pl-5) [PL - 5] — global and local variables in functions and methods
 15. [Angular](#angular) — build a component and add an HTTP service [F2B - 6]
 16. [Vue](#vue) — build a component and add an HTTP service [F2B - 6]
-17. A single-file API in plain Python [B2F - 4]
+17. [A single-file API in plain Python](#b2f-4) [B2F - 4]
 18. Django
     - Create a project and an API app
     - Introduce Django REST framework
@@ -867,6 +867,62 @@ Click **Load products**. Compare the two implementations.
 Both clients expect the same three fields. Can we change where the data comes from without changing either template?
 
 Stop the server and run `cd ..` to return to `catalogue`.
+
+<a id="b2f-4"></a>
+
+## 17. A single-file API in plain Python [B2F - 4]
+
+In chapter 12 the server returned a file. Now it will run Python for each GET request. We will keep the file as input and add a question the client can ask. Which products have at least three units left?
+
+Start in `catalogue`. Check that `cat public/products.json` shows the two products. Create a local practice server using Python's standard library.
+
+```sh
+cat > api.py <<'EOF'
+import json
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+class Catalogue(BaseHTTPRequestHandler):
+    def do_GET(self):
+        url = urlsplit(self.path)
+        if url.path != "/product/":
+            self.send_error(404)
+            return
+
+        query = parse_qs(url.query)
+        try:
+            minimum = int(query.get("minimum", ["0"])[0])
+        except ValueError:
+            self.send_error(400, "Use a whole number")
+            return
+
+        products = json.loads(Path("public/products.json").read_text())
+        rows = [p for p in products if p["quantity"] >= minimum]
+        body = json.dumps(rows).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+HTTPServer(("127.0.0.1", 8000), Catalogue).serve_forever()
+EOF
+python3 api.py
+```
+
+The terminal waits quietly for requests. In a second terminal, ask for all products, then add a query parameter after the question mark.
+
+```sh
+curl -i http://127.0.0.1:8000/product/
+curl -i 'http://127.0.0.1:8000/product/?minimum=3'
+```
+
+With the original stock levels, only Keyboard qualifies. Find the comparison in the Python code. The loop checks each product and keeps the ones that pass.
+
+**Try it.** Replace 3 with 6, then with `three`. Compare an empty list with status 200 to an invalid request with status 400. A valid question can have no matching results.
+
+Stop the server with Ctrl+C. Django will use the same port and the same list address. The minimum filter belongs to this Python exercise.
 
 ## License
 
