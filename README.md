@@ -31,7 +31,7 @@ The chapter numbers give the reading order. The labels identify steps on three p
 11. [Flow control](#pl-4) [PL - 4] — conditions (if, else if, else) and loops (for, while, do while)
 12. [Simulate the server side with shell scripts](#b2f-3) [B2F - 3]
 13. [AJAX requests with plain JavaScript](#f2b-5) [F2B - 5]
-14. Scope [PL - 5] — global and local variables in functions and methods
+14. [Scope](#pl-5) [PL - 5] — global and local variables in functions and methods
 15. Angular — build a component and add an HTTP service [F2B - 6]
 16. Vue — build a component and add an HTTP service [F2B - 6]
 17. A single-file API in plain Python [B2F - 4]
@@ -644,6 +644,48 @@ Restore the file and click again without refreshing the page.
 ```sh
 mv public/saved.json public/products.json
 ```
+
+<a id="pl-5"></a>
+
+## 14. Scope [PL - 5]
+
+Scope determines where a name can be used. In our [catalogue script](examples/catalogue/public/products.js), `list` is declared outside the function. The function can use it every time you click. The name `item` exists only inside the loop body.
+
+Open the catalogue in your browser. Open Developer Tools with F12 and choose **Console**. Type the following JavaScript there, one line at a time.
+
+```js
+const shopName = 'Webdev Shop';
+function label(name) {
+    const prefix = shopName + ' / ';
+    return prefix + name;
+}
+label('Keyboard')
+```
+
+Expect `Webdev Shop / Keyboard`. The function can read the global name `shopName`. Its parameter `name` and its variable `prefix` are local to the function.
+
+Now enter `prefix` by itself. A `ReferenceError` is the expected result. The console is outside the function.
+
+### What about an object method?
+
+A method is a function attached to an object. Type this example in the same console.
+
+```js
+const keyboard = {
+    quantity: 5,
+    available() {
+        const minimum = 1;
+        return this.quantity >= minimum;
+    }
+};
+keyboard.available()
+```
+
+The result is `true`. In this call, `this` refers to `keyboard`. You can read `keyboard.quantity` from outside the method. The method keeps `minimum` local.
+
+**Try it.** Enter `keyboard.quantity = 0` and call `keyboard.available()` again. Did the page change? This object lives in the console. It has no connection to the saved catalogue.
+
+Stop the server with Ctrl+C in the first terminal when you finish.
 
 ## License
 
