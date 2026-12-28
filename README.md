@@ -21,7 +21,7 @@ The chapter numbers give the reading order. The labels identify steps on three p
    - [curl](#f2b-3) [F2B - 3]
    - [Local Python web server and plain HTML](#f2b-4) [F2B - 4]
 5. [Program organisation and structure](#pl-1) [PL - 1]
-6. Variables [PL - 2] — booleans, integers, floats, strings, lists and objects
+6. [Variables](#pl-2) [PL - 2] — booleans, integers, floats, strings, lists and objects
 7. Relational database management systems (RDBMS)
 8. PostgreSQL administration — start, stop and connect [B2F - 1]
 9. Operations [PL - 3] — arithmetic and comparisons
@@ -226,6 +226,51 @@ printf 'Keyboard\n'
 Move the first command to the end and run the sequence again. The shell follows the order you provide, even when the heading ends up below the products.
 
 Next, we will give values names so we can reuse them.
+
+<a id="pl-2"></a>
+
+## 6. Variables [PL - 2]
+
+A variable gives a value a name. Suppose a shop has three keyboards. We can describe the stock in pseudocode.
+
+```text
+Set quantity to 3
+Display quantity
+Set quantity to 2
+Display quantity
+```
+
+The same name gives us two different results over time. The **type** of a value tells us what we can do with it.
+
+| Type | Example | Meaning |
+| --- | --- | --- |
+| Boolean | `true` | Is the product available? |
+| Integer | `3` | Units in stock |
+| Float | `0.75` | Weight in kilograms |
+| String | `"Keyboard"` | Text |
+| List | `["Keyboard", "iMac"]` | Items in order |
+| Object | `{"name": "Keyboard", "quantity": 3}` | Related values grouped under names |
+
+### Try it in the shell
+
+Assign a name with `=` and no spaces around it. Use `$` to read the value. In the format string, each `%s` takes the next value.
+
+```sh
+product=Keyboard
+quantity=3
+printf '%s in stock: %s\n' "$product" "$quantity"
+```
+
+Change only the quantity and print the line again.
+
+```sh
+quantity=2
+printf '%s in stock: %s\n' "$product" "$quantity"
+```
+
+You should see `Keyboard in stock: 2`. Try `product="USB Keyboard"`. Why are the quotes useful here?
+
+The quotes keep the two words together. These shell variables hold text and disappear when you close the shell. How could we keep a whole catalogue between sessions?
 
 ## License
 
