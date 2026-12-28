@@ -32,7 +32,7 @@ The chapter numbers give the reading order. The labels identify steps on three p
 12. [Simulate the server side with shell scripts](#b2f-3) [B2F - 3]
 13. [AJAX requests with plain JavaScript](#f2b-5) [F2B - 5]
 14. [Scope](#pl-5) [PL - 5] — global and local variables in functions and methods
-15. Angular — build a component and add an HTTP service [F2B - 6]
+15. [Angular](#angular) — build a component and add an HTTP service [F2B - 6]
 16. Vue — build a component and add an HTTP service [F2B - 6]
 17. A single-file API in plain Python [B2F - 4]
 18. Django
@@ -686,6 +686,96 @@ The result is `true`. In this call, `this` refers to `keyboard`. You can read `k
 **Try it.** Enter `keyboard.quantity = 0` and call `keyboard.available()` again. Did the page change? This object lives in the console. It has no connection to the saved catalogue.
 
 Stop the server with Ctrl+C in the first terminal when you finish.
+
+<a id="angular"></a>
+
+## 15. Angular [F2B - 6]
+
+In chapter 13 we created each list item ourselves. A **component** combines a template describing the page with code supplying its data. We will build the same component twice, first in Angular and then in Vue.
+
+Start in the `catalogue` directory from chapter 12. Check that `ls public/products.json` finds the snapshot. For both chapters use a current [Node.js 24 LTS](https://nodejs.org/) release with npm. Check the installed versions with `node -v` and `npm -v`.
+
+### Create a component
+
+Use npx to run the Angular 21 project generator. Accept the package installation prompt. The options create a small browser app with the component and template in one file.
+
+```sh
+npx @angular/cli@21 new angular-shop --defaults --standalone --minimal --skip-git --ssr=false --routing=false
+cd angular-shop
+cp ../public/products.json public/products.json
+```
+
+The copy gives this app its own snapshot. Angular serves files from `public` at the root of the site.
+
+Replace the generated entry point in this practice app. The selector tells Angular where to display the component in the generated HTML.
+
+```sh
+cat > src/main.ts <<'EOF'
+import { Component } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
+
+@Component({ selector: 'app-root', template: '<h1>Products</h1>' })
+class Shop {}
+
+bootstrapApplication(Shop);
+EOF
+npm start -- --host 127.0.0.1 --port 4200
+```
+
+Open [the Angular shop](http://127.0.0.1:4200). When the heading appears, stop the server with Ctrl+C.
+
+### Add an HTTP service
+
+Angular uses TypeScript, which lets us describe the fields we expect on each product. The service requests the data. The component stores the result in a **signal**, a value Angular watches for changes.
+
+```sh
+cat > src/main.ts <<'EOF'
+import { Component, Injectable, inject, signal } from '@angular/core';
+import { HttpClient, provideHttpClient } from '@angular/common/http';
+import { bootstrapApplication } from '@angular/platform-browser';
+
+type Product = { id: number; name: string; quantity: number };
+
+@Injectable({ providedIn: 'root' })
+class ProductService {
+  http = inject(HttpClient);
+  load() {
+    return this.http.get<Product[]>('/products.json');
+  }
+}
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <h1>Products</h1>
+    <button (click)="load()">Load products</button>
+    <p>{{ error() }}</p>
+    <ul>
+      @for (product of products(); track product.id) {
+        <li>{{ product.name }} ({{ product.quantity }})</li>
+      }
+    </ul>`
+})
+class Shop {
+  service = inject(ProductService);
+  products = signal<Product[]>([]);
+  error = signal('');
+  load() {
+    this.service.load().subscribe({
+      next: rows => { this.products.set(rows); this.error.set(''); },
+      error: () => this.error.set('Could not load products.')
+    });
+  }
+}
+
+bootstrapApplication(Shop, { providers: [provideHttpClient()] });
+EOF
+npm start -- --host 127.0.0.1 --port 4200
+```
+
+Click **Load products**. Find the two names from chapter 10. The loop uses each product ID to recognise the same row on later requests.
+
+Stop the server with Ctrl+C and run `cd ..` to return to `catalogue`.
 
 ## License
 
