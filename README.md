@@ -42,7 +42,7 @@ The chapter numbers give the reading order. The labels identify steps on three p
     - Run migrations with SQLite
     - Django admin [B2F - 6]
     - Cross-Origin Resource Sharing (CORS)
-19. Introduction to binary [PL - 6]
+19. [Introduction to binary](#pl-6) [PL - 6]
 
 <a id="intro"></a>
 
@@ -1101,6 +1101,61 @@ Open [Angular](http://127.0.0.1:4200) or [Vue](http://127.0.0.1:5173) using thes
 If you see **Keyboard (4)**, you have followed a change all the way from a database row to a browser. Find the corresponding GET request in Django's terminal. The snapshot still says 5.
 
 Stop each server with Ctrl+C. In the backend terminal run `deactivate` to leave the virtual environment. Keep the generated settings, local database and credentials on your machine.
+
+<a id="pl-6"></a>
+
+## 19. Introduction to binary [PL - 6]
+
+What changed when we sold one keyboard? We saw the quantity go from 5 to 4. Let's write those numbers using only two digits, 0 and 1.
+
+Each binary digit is a **bit**. Starting on the right, each position is worth twice as much as the previous one. Add the values of the positions that contain a 1.
+
+| Quantity | 8 | 4 | 2 | 1 | Binary |
+| --- | --- | --- | --- | --- | --- |
+| 5 | 0 | 1 | 0 | 1 | 0101 |
+| 4 | 0 | 1 | 0 | 0 | 0100 |
+| 3 | 0 | 0 | 1 | 1 | 0011 |
+
+For 5 we add 4 and 1. Predict the pattern for 6, then check it in the terminal. The Python format `04b` displays at least four binary digits, padding with zeros on the left.
+
+```sh
+python3 -c 'print(format(6, "04b"))'
+```
+
+Try 15 and 16. Why does 16 need another position?
+
+Four bits give 16 patterns, from 0000 to 1111. Counting from zero makes 15 the largest unsigned value we can represent with four bits.
+
+### From bits to the browser
+
+Eight bits make one **byte**. A byte has 256 possible patterns. A familiar example is an RGB colour, where each of the red, green and blue channels can use one byte.
+
+Open a page and enter this JavaScript in the browser console.
+
+```js
+document.body.style.backgroundColor = 'rgb(255, 0, 0)'
+```
+
+Change the second value to 255. Red and green light together produce yellow. Refresh to undo the change.
+
+### One last experiment
+
+The number 5 and the text character `5` have different representations. Compare them in the shell. The function `ord` gives the character's numeric code.
+
+```sh
+python3 -c 'print(format(5, "08b")); print(format(ord("5"), "08b"))'
+```
+
+You should see `00000101` and `00110101`. The second pattern is the byte for the character `5` in UTF-8.
+
+Think back to the product response. JSON travels as text. When the browser parses `{"quantity":5}`, it turns the digit into a number that JavaScript can compare and use in arithmetic. Try the same operation with a quoted value in the console.
+
+```js
+JSON.parse('{"quantity":5}').quantity + 1
+JSON.parse('{"quantity":"5"}').quantity + 1
+```
+
+The first expression gives 6. The second joins two pieces of text and gives `"51"`. That small difference takes us back to [variables and types](#pl-2).
 
 ## License
 
