@@ -28,7 +28,7 @@ The chapter numbers give the reading order. The labels identify steps on three p
 10. [SQL](#b2f-2) [B2F - 2]
     - Define tables (DDL) with `CREATE TABLE` and `ALTER TABLE`
     - Read and change data with `SELECT`, `INSERT`, `UPDATE` and `DELETE`
-11. Flow control [PL - 4] — conditions (if, else if, else) and loops (for, while, do while)
+11. [Flow control](#pl-4) [PL - 4] — conditions (if, else if, else) and loops (for, while, do while)
 12. Simulate the server side with shell scripts [B2F - 3]
 13. AJAX requests with plain JavaScript [F2B - 5]
 14. Scope [PL - 5] — global and local variables in functions and methods
@@ -450,6 +450,65 @@ psql -d webdevelopment -t -c "SELECT name FROM product ORDER BY id;"
 ```
 
 The two names are still there. Keep this table for the shell scripting exercise in chapter 12.
+
+<a id="pl-4"></a>
+
+## 11. Flow control [PL - 4]
+
+In chapter 9 we asked whether a product was in stock. Now let the answer decide what the program does.
+
+### Choose a path
+
+Read this pseudocode from top to bottom. Only the first matching branch runs.
+
+```text
+if quantity equals 0
+    display "Sold out"
+else if quantity is less than 3
+    display "Low stock"
+else
+    display "In stock"
+```
+
+Predict the messages for 0, 2 and 5. Why does 0 give just one message even though it is also less than 3?
+
+### Repeat a task
+
+A **for** loop visits each item in a collection. Try this in Bash. The tests `-eq` and `-lt` mean equal to and less than. Bash writes “else if” as `elif` and closes the decision with `fi`.
+
+```bash
+for quantity in 0 2 5
+do
+    if [ "$quantity" -eq 0 ]; then
+        echo "Sold out"
+    elif [ "$quantity" -lt 3 ]; then
+        echo "Low stock"
+    else
+        echo "In stock"
+    fi
+done
+```
+
+Try adding 3 to the list. Which branch runs at the boundary?
+
+A **while** loop checks its condition before each pass. Here `-gt` means greater than. Subtracting one brings the loop closer to stopping.
+
+```bash
+quantity=3
+while [ "$quantity" -gt 0 ]
+do
+    echo "$quantity left"
+    quantity=$((quantity - 1))
+done
+```
+
+Start at zero and the loop prints nothing. A **do while** loop checks at the end, so the body always runs at least once. Here is a use for that in pseudocode.
+
+```text
+do
+    ask for a quantity
+while the quantity is negative
+```
 
 ## License
 
