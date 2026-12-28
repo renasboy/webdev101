@@ -2,7 +2,7 @@
 
 What happens between typing a web address and seeing a list of products?
 
-This short course began in 2023 when a father and daughter explored that question together on the GNU/Linux command line.
+This short course began in January 2021, when a father and daughter explored that question together on the GNU/Linux command line.
 
 - **Front to Back (F2B)** — Follow a request from the browser to the server.
 - **Back to Front (B2F)** — Start with a PostgreSQL row and export a snapshot. Later, serve live data from SQLite with Django.
