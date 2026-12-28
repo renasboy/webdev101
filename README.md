@@ -22,7 +22,7 @@ The chapter numbers give the reading order. The labels identify steps on three p
    - [Local Python web server and plain HTML](#f2b-4) [F2B - 4]
 5. [Program organisation and structure](#pl-1) [PL - 1]
 6. [Variables](#pl-2) [PL - 2] — booleans, integers, floats, strings, lists and objects
-7. Relational database management systems (RDBMS)
+7. [Relational database management systems (RDBMS)](#rdbms)
 8. PostgreSQL administration — start, stop and connect [B2F - 1]
 9. Operations [PL - 3] — arithmetic and comparisons
 10. SQL [B2F - 2]
@@ -271,6 +271,35 @@ printf '%s in stock: %s\n' "$product" "$quantity"
 You should see `Keyboard in stock: 2`. Try `product="USB Keyboard"`. Why are the quotes useful here?
 
 The quotes keep the two words together. These shell variables hold text and disappear when you close the shell. How could we keep a whole catalogue between sessions?
+
+<a id="rdbms"></a>
+
+## 7. Relational database management systems (RDBMS)
+
+A database keeps data available after your program exits. PostgreSQL is a relational database management system. It organises data in tables and lets us ask questions using SQL (Structured Query Language).
+
+Imagine two tables on paper.
+
+**product**
+
+| id | name | brand_id |
+| --- | --- | --- |
+| 1 | iMac | 10 |
+| 2 | MacBook | 10 |
+| 3 | Keyboard | 20 |
+
+**brand**
+
+| id | name |
+| --- | --- |
+| 10 | Apple |
+| 20 | Example Electronics |
+
+A **row** describes one item. A **column** holds one kind of information. Each table uses `id` as its **primary key**, a unique identifier for a row.
+
+Follow `brand_id` from MacBook to the matching `id` in the brand table. You have just looked up its brand. A **foreign key** can enforce that every brand number used by a product exists in the brand table.
+
+**Try it.** If Apple changed its name, how many rows would you edit? Just one in the brand table. Both products still point to brand 10.
 
 ## License
 
