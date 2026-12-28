@@ -9,9 +9,12 @@
 </head>
 <body>
 <header><a class="brand" href="#web-development-101"><strong>&gt;_</strong> webdev101</a>
-<a href="#architecture">Map</a><a href="#glossary">Glossary</a><select id="theme" aria-label="Colour palette">
-<option value="pine">Pine</option><option value="coast">Coast</option><option value="dark">Dusk</option>
-</select></header>
+<a href="#architecture">Map</a><a href="#glossary">Glossary</a><button id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path class="moon" d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>
+<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+</svg>
+</button></header>
 <div class="layout">
 <aside><details open><summary>Chapters</summary>
 <label>Find a lesson<input type="search" placeholder="Try SQL or Python"></label>

@@ -1,7 +1,11 @@
 const root = document.documentElement;
 const menu = document.querySelector('details');
 const narrow = matchMedia('(max-width:800px)');
-menu.open = !narrow.matches;
+function syncMenu() {
+  menu.open = !narrow.matches;
+}
+syncMenu();
+narrow.addEventListener('change', syncMenu);
 const chapters = Array.from(document.querySelectorAll('nav a'));
 const headings = chapters.map(a => document.getElementById(a.hash.slice(1)));
 function markChapter() {
@@ -22,14 +26,20 @@ document.querySelector('input').oninput = e => {
     a.hidden = !found;
   });
 };
-const palette = document.querySelector("#theme");
-try { palette.value = localStorage.getItem("palette") || "pine"; } catch {}
-function setPalette() {
-  root.className = palette.value;
-  try { localStorage.setItem("palette", palette.value); } catch {}
+const theme = document.querySelector('#theme');
+function showTheme(dark) {
+  root.classList.toggle('dark', dark);
+  theme.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  theme.setAttribute('aria-label', theme.title);
 }
-palette.onchange = setPalette;
-setPalette();
+let savedTheme;
+try { savedTheme = localStorage.getItem('palette'); } catch {}
+showTheme(savedTheme === 'dark');
+theme.onclick = () => {
+  const dark = !root.classList.contains('dark');
+  showTheme(dark);
+  try { localStorage.setItem('palette', dark ? 'dark' : 'light'); } catch {}
+};
 for (const code of document.querySelectorAll('pre code')) {
   const btn = document.createElement('button');
   btn.className = 'copy';
