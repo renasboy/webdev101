@@ -24,7 +24,7 @@ The chapter numbers give the reading order. The labels identify steps on three p
 6. [Variables](#pl-2) [PL - 2] — booleans, integers, floats, strings, lists and objects
 7. [Relational database management systems (RDBMS)](#rdbms)
 8. [PostgreSQL administration](#b2f-1) — start, stop and connect [B2F - 1]
-9. Operations [PL - 3] — arithmetic and comparisons
+9. [Operations](#pl-3) [PL - 3] — arithmetic and comparisons
 10. SQL [B2F - 2]
     - Define tables (DDL) with `CREATE TABLE` and `ALTER TABLE`
     - Read and change data with `SELECT`, `INSERT`, `UPDATE` and `DELETE`
@@ -352,6 +352,36 @@ The prompt should change to `webdevelopment=>`. Ask which database and user you 
 ```
 
 You are back in the shell. The database server keeps running.
+
+<a id="pl-3"></a>
+
+## 9. Operations [PL - 3]
+
+A shop receives two boxes of three keyboards and sells one keyboard. How many remain?
+
+In the shell, `$(( ... ))` evaluates integer arithmetic. Multiplication uses `*` and subtraction uses `-`.
+
+```sh
+boxes=2
+per_box=3
+sold=1
+remaining=$((boxes * per_box - sold))
+printf 'In stock: %s\n' "$remaining"
+```
+
+You should get 5. Try adding a returned keyboard with `echo $((remaining + 1))`. The command prints 6. Check `echo "$remaining"` to see whether the stored value changed.
+
+A **comparison** answers a yes-or-no question. In pseudocode, `remaining > 0` asks whether any keyboards are left. In shell arithmetic, 1 means true and 0 means false.
+
+```sh
+echo $((remaining > 0))
+echo $((remaining == 5))
+echo $((remaining < 3))
+```
+
+Expect 1, 1 and 0. Here `==` compares two values. In the first exercise, `=` assigned a value.
+
+**Try it.** Change `sold` to 6, recalculate `remaining` and repeat the comparisons. Which answers change?
 
 ## License
 
