@@ -33,8 +33,13 @@ for i,(key,n,title) in enumerate(chapters):
     body = body.replace(heading,heading+'<div class="turn">'+' '.join(links)+'</div>')
 body = re.sub(r'\[((F2B|B2F|PL) - \d)\]',r'<small class="\2">\1</small>',body)
 body = re.sub(r'<img src="([^"]+)" alt="([^"]*)" />',r'<a href="\1"><img src="\1" alt="\2"></a>',body)
+question, story, rest = body.split('</p>', 2)
+body = ('<section class="cover"><div><div class="kicker">GNU/Linux · 19 lessons</div>'
+        + question + '</p>' + story + '</p><a class="start" href="#intro">Begin lesson 1 →</a></div>'
+        '<img src="penguins.png" alt="An adult king penguin bends toward a brown, downy chick on the shore."></section>'
+        + rest)
 page = (root/'web/layout.html').read_text().replace('NAV_LINKS',''.join(nav)).replace('COURSE_BODY',body)
-for name in ['style.css','reader.js']:
+for name in ['style.css','reader.js','penguins.png']:
     shutil.copy(root/'web'/name,site)
 class Check(HTMLParser):
     def handle_starttag(self,tag,attrs):

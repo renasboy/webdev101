@@ -22,8 +22,14 @@ document.querySelector('input').oninput = e => {
     a.hidden = !found;
   });
 };
-root.classList.toggle('dark', matchMedia('(prefers-color-scheme:dark)').matches);
-document.querySelector('#theme').onclick = () => root.classList.toggle('dark');
+const palette = document.querySelector("#theme");
+try { palette.value = localStorage.getItem("palette") || "pine"; } catch {}
+function setPalette() {
+  root.className = palette.value;
+  try { localStorage.setItem("palette", palette.value); } catch {}
+}
+palette.onchange = setPalette;
+setPalette();
 for (const code of document.querySelectorAll('pre code')) {
   const btn = document.createElement('button');
   btn.className = 'copy';
